@@ -64,8 +64,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:site_name", content: "Socii" },
       { property: "og:type", content: "website" },
       { property: "og:title", content: "Socii — Discover trusted services and products in Nigeria" },
-      { property: "og:description", content: "A premium discovery platform for services and products across Nigeria." },
+      { property: "og:description", content: "Socii is a premium discovery platform for trusted Nigerian services and products. Hotels, restaurants, salons, phones, laptops and more." },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "Socii — Discover trusted services and products in Nigeria" },
+      { name: "twitter:description", content: "Socii is a premium discovery platform for trusted Nigerian services and products. Hotels, restaurants, salons, phones, laptops and more." },
+      { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/UZHwZjaam2dTAKg3LUloyeVgdHI3/social-images/social-1781641114705-1000445704.webp" },
+      { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/UZHwZjaam2dTAKg3LUloyeVgdHI3/social-images/social-1781641114705-1000445704.webp" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
