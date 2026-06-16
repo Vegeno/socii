@@ -20,7 +20,7 @@ export const Route = createFileRoute("/product/$slug")({
     if (!data) throw notFound();
     return data;
   },
-  head: ({ loaderData }) => {
+  head: ({ loaderData }: { loaderData?: any }) => {
     const p = loaderData?.product;
     if (!p) return { meta: [{ title: "Not found" }] };
     const img = Array.isArray(p.images) && p.images.length ? p.images[0] : null;
