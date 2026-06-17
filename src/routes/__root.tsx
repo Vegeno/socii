@@ -13,6 +13,8 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { ThemeProvider } from "@/lib/theme";
 import { supabase } from "@/integrations/supabase/client";
+import logoAsset from "@/assets/socii-logo-128.png.asset.json";
+import ogLogoAsset from "@/assets/socii-logo.jpg.asset.json";
 
 function NotFoundComponent() {
   return (
