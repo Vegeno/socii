@@ -10,7 +10,7 @@ export function Footer() {
       <div className="container-socii py-16 md:py-20 grid gap-12 md:grid-cols-2 lg:grid-cols-4">
         <div>
           <Link to="/" className="flex items-center gap-2">
-            <span className="grid h-10 w-10 place-items-center rounded-xl bg-gold text-gold-foreground font-display text-lg font-semibold">S</span>
+            <Logo className="h-10 w-10" />
             <span className="font-display text-2xl font-semibold tracking-tight">Socii</span>
           </Link>
           <p className="mt-5 text-sm text-white/70 leading-relaxed max-w-xs">

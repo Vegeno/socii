@@ -62,7 +62,7 @@ function AdminLayout() {
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 border-r border-border bg-card lg:flex lg:flex-col">
         <div className="p-6">
           <Link to="/" className="flex items-center gap-2">
-            <span className="grid h-9 w-9 place-items-center rounded-xl bg-primary text-primary-foreground font-display text-lg font-semibold">S</span>
+            <Logo className="h-9 w-9" />
             <span className="font-display text-xl">Socii</span>
           </Link>
           <p className="mt-1 text-xs text-muted-foreground">Admin</p>
