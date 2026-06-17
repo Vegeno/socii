@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { Instagram, Twitter, Facebook, Phone, MessageCircle, Mail } from "lucide-react";
 import { SOCII_PHONE, SOCII_EMAIL, whatsappLink } from "@/lib/format";
 import { NewsletterForm } from "./NewsletterForm";
+import { Logo } from "./Logo";
 
 export function Footer() {
   return (

@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { LayoutDashboard, Package, Building2, Tags, MapPin, Megaphone, BarChart3, LogOut, Moon, Sun } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useTheme } from "@/lib/theme";
+import { Logo } from "@/components/socii/Logo";
 
 export const Route = createFileRoute("/_authenticated/admin")({
   component: AdminLayout,

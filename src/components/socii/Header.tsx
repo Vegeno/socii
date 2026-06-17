@@ -3,6 +3,7 @@ import { Moon, Sun, Phone, Menu, X, Search } from "lucide-react";
 import { useState } from "react";
 import { useTheme } from "@/lib/theme";
 import { SOCII_PHONE } from "@/lib/format";
+import { Logo } from "./Logo";
 
 const navItems = [
   { to: "/services", label: "Services" },
