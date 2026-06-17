@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable/index";
 import { SiteLayout } from "@/components/socii/SiteLayout";
+import { Logo } from "@/components/socii/Logo";
 
 export const Route = createFileRoute("/auth")({
   head: () => ({
@@ -66,6 +67,9 @@ function AuthPage() {
   return (
     <SiteLayout>
       <section className="container-socii py-20 md:py-28 max-w-md">
+        <div className="flex justify-center mb-6">
+          <Logo className="h-16 w-16" />
+        </div>
         <h1 className="font-display text-3xl md:text-4xl text-center">{mode === "signin" ? "Welcome back" : "Create your account"}</h1>
         <p className="mt-2 text-center text-muted-foreground text-sm">Sign in to manage Socii.</p>
 

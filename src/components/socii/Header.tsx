@@ -3,6 +3,7 @@ import { Moon, Sun, Phone, Menu, X, Search } from "lucide-react";
 import { useState } from "react";
 import { useTheme } from "@/lib/theme";
 import { SOCII_PHONE } from "@/lib/format";
+import { Logo } from "./Logo";
 
 const navItems = [
   { to: "/services", label: "Services" },
@@ -19,7 +20,7 @@ export function Header() {
     <header className="sticky top-0 z-40 border-b border-border/60 bg-background/85 backdrop-blur-md">
       <div className="container-socii flex h-16 items-center justify-between gap-4">
         <Link to="/" className="flex items-center gap-2" onClick={() => setOpen(false)}>
-          <span className="grid h-9 w-9 place-items-center rounded-xl bg-primary text-primary-foreground font-display text-lg font-semibold">S</span>
+          <Logo className="h-9 w-9" />
           <span className="font-display text-xl font-semibold tracking-tight">Socii</span>
         </Link>
         <nav className="hidden lg:flex items-center gap-7 text-sm">
