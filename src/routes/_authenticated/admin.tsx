@@ -90,7 +90,10 @@ function AdminLayout() {
       </aside>
       <div className="lg:ml-64">
         <header className="lg:hidden sticky top-0 z-20 flex items-center justify-between border-b border-border bg-card px-4 py-3">
-          <span className="font-display text-lg">Socii admin</span>
+          <Link to="/admin" className="flex items-center gap-2">
+            <Logo className="h-8 w-8" />
+            <span className="font-display text-lg">Admin</span>
+          </Link>
           <button onClick={signOut} className="text-xs text-muted-foreground"><LogOut className="size-4" /></button>
         </header>
         <main className="p-6 md:p-10">
