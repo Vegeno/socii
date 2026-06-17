@@ -70,15 +70,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Socii — Discover trusted services and products in Nigeria" },
       { name: "twitter:description", content: "Socii is a premium discovery platform for trusted Nigerian services and products. Hotels, restaurants, salons, phones, laptops and more." },
-      { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/UZHwZjaam2dTAKg3LUloyeVgdHI3/social-images/social-1781641114705-1000445704.webp" },
-      { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/UZHwZjaam2dTAKg3LUloyeVgdHI3/social-images/social-1781641114705-1000445704.webp" },
+      { property: "og:image", content: `https://socii.lovable.app${ogLogoAsset.url}` },
+      { name: "twitter:image", content: `https://socii.lovable.app${ogLogoAsset.url}` },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "" },
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" },
-      { rel: "icon", href: "/favicon.ico" },
+      { rel: "icon", href: logoAsset.url, type: "image/png" },
     ],
     scripts: [
       {
