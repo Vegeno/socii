@@ -5,6 +5,7 @@ import { ArrowRight, Search, Sparkles, Building2, ShoppingBag, Compass } from "l
 import { SiteLayout } from "@/components/socii/SiteLayout";
 import { ProductCard, ServiceCard } from "@/components/socii/ListingCard";
 import { getHomepage } from "@/lib/listings.functions";
+import heroAsset from "@/assets/socii-hero.jpg.asset.json";
 
 const homepageQuery = queryOptions({ queryKey: ["homepage"], queryFn: () => getHomepage() });
 
@@ -55,11 +56,11 @@ function Hero() {
     <section className="relative overflow-hidden">
       <div className="absolute inset-0 -z-10">
         <img
-          src="https://images.unsplash.com/photo-1582719508461-905c673771fd?w=1920"
+          src={heroAsset.url}
           alt=""
-          className="h-full w-full object-cover opacity-30 dark:opacity-20"
+          className="h-full w-full object-cover opacity-60 dark:opacity-50"
         />
-        <div className="absolute inset-0 hero-gradient opacity-90" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[oklch(0.22_0.08_305)]/85 via-[oklch(0.28_0.10_310)]/75 to-[oklch(0.22_0.08_305)]/90" />
       </div>
       <div className="container-socii pt-20 pb-24 md:pt-32 md:pb-36 text-center">
         <span className="chip mb-6 backdrop-blur-sm">
