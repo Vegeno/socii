@@ -1,6 +1,6 @@
 import { createFileRoute, Outlet, Link, useNavigate, useRouterState } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
-import { LayoutDashboard, Package, Building2, Tags, MapPin, Megaphone, BarChart3, LogOut, Moon, Sun } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import { LayoutDashboard, Package, Building2, Tags, MapPin, Megaphone, BarChart3, LogOut, Moon, Sun, Link2, Mail, Users, ImageIcon, Menu, X, ChevronRight, Home } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useTheme } from "@/lib/theme";
 import { Logo } from "@/components/socii/Logo";
@@ -15,7 +15,11 @@ const nav = [
   { to: "/admin/services", label: "Services", icon: Building2 },
   { to: "/admin/categories", label: "Categories", icon: Tags },
   { to: "/admin/locations", label: "Cities", icon: MapPin },
+  { to: "/admin/affiliate-links", label: "Affiliate links", icon: Link2 },
   { to: "/admin/promotions", label: "Promotions", icon: Megaphone },
+  { to: "/admin/media", label: "Media", icon: ImageIcon },
+  { to: "/admin/contact-messages", label: "Messages", icon: Mail },
+  { to: "/admin/newsletter", label: "Subscribers", icon: Users },
   { to: "/admin/analytics", label: "Analytics", icon: BarChart3 },
 ];
 
@@ -25,6 +29,9 @@ function AdminLayout() {
   const { theme, toggle } = useTheme();
   const [email, setEmail] = useState<string | null>(null);
   const [isAdmin, setIsAdmin] = useState<boolean | null>(null);
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => { setMenuOpen(false); }, [path]);
 
   useEffect(() => {
     (async () => {
@@ -40,6 +47,11 @@ function AdminLayout() {
     await supabase.auth.signOut();
     navigate({ to: "/", replace: true });
   }
+
+  const crumb = useMemo(() => {
+    const match = nav.find((n) => (n.exact ? path === n.to : path.startsWith(n.to) && n.to !== "/admin"));
+    return match ?? nav[0];
+  }, [path]);
 
   if (isAdmin === false) {
     return (
@@ -57,6 +69,32 @@ function AdminLayout() {
     return <div className="min-h-screen grid place-items-center text-sm text-muted-foreground">Loading…</div>;
   }
 
+  const NavList = (
+    <nav className="flex-1 px-3 space-y-1 overflow-y-auto">
+      {nav.map((n) => {
+        const Icon = n.icon;
+        const active = n.exact ? path === n.to : path.startsWith(n.to);
+        return (
+          <Link key={n.to} to={n.to} className={(active ? "bg-primary-soft text-primary " : "text-muted-foreground hover:text-foreground ") + "flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition"}>
+            <Icon className="size-4" /> {n.label}
+          </Link>
+        );
+      })}
+    </nav>
+  );
+
+  const SidebarFooter = (
+    <div className="p-4 border-t border-border space-y-2">
+      <button onClick={toggle} className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-muted-foreground hover:text-foreground">
+        {theme === "dark" ? <Sun className="size-4" /> : <Moon className="size-4" />} {theme === "dark" ? "Light mode" : "Dark mode"}
+      </button>
+      <button onClick={signOut} className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-muted-foreground hover:text-destructive">
+        <LogOut className="size-4" /> Sign out
+      </button>
+      <p className="px-3 pt-2 text-xs text-muted-foreground truncate">{email}</p>
+    </div>
+  );
+
   return (
     <div className="min-h-screen bg-background">
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 border-r border-border bg-card lg:flex lg:flex-col">
@@ -67,36 +105,46 @@ function AdminLayout() {
           </Link>
           <p className="mt-1 text-xs text-muted-foreground">Admin</p>
         </div>
-        <nav className="flex-1 px-3 space-y-1">
-          {nav.map((n) => {
-            const Icon = n.icon;
-            const active = n.exact ? path === n.to : path.startsWith(n.to);
-            return (
-              <Link key={n.to} to={n.to} className={(active ? "bg-primary-soft text-primary " : "text-muted-foreground hover:text-foreground ") + "flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition"}>
-                <Icon className="size-4" /> {n.label}
-              </Link>
-            );
-          })}
-        </nav>
-        <div className="p-4 border-t border-border space-y-2">
-          <button onClick={toggle} className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-muted-foreground hover:text-foreground">
-            {theme === "dark" ? <Sun className="size-4" /> : <Moon className="size-4" />} {theme === "dark" ? "Light mode" : "Dark mode"}
-          </button>
-          <button onClick={signOut} className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-muted-foreground hover:text-destructive">
-            <LogOut className="size-4" /> Sign out
-          </button>
-          <p className="px-3 pt-2 text-xs text-muted-foreground truncate">{email}</p>
-        </div>
+        {NavList}
+        {SidebarFooter}
       </aside>
+
+      {/* Mobile drawer */}
+      {menuOpen && (
+        <div className="lg:hidden fixed inset-0 z-50 flex">
+          <div className="fixed inset-0 bg-black/50" onClick={() => setMenuOpen(false)} />
+          <aside className="relative flex w-72 max-w-[80%] flex-col bg-card border-r border-border">
+            <div className="flex items-center justify-between p-5">
+              <Link to="/" className="flex items-center gap-2"><Logo className="h-8 w-8" /><span className="font-display text-lg">Socii</span></Link>
+              <button onClick={() => setMenuOpen(false)} aria-label="Close menu" className="grid size-9 place-items-center rounded-full border border-border"><X className="size-4" /></button>
+            </div>
+            {NavList}
+            {SidebarFooter}
+          </aside>
+        </div>
+      )}
+
       <div className="lg:ml-64">
         <header className="lg:hidden sticky top-0 z-20 flex items-center justify-between border-b border-border bg-card px-4 py-3">
+          <button onClick={() => setMenuOpen(true)} aria-label="Open menu" className="grid size-9 place-items-center rounded-full border border-border"><Menu className="size-4" /></button>
           <Link to="/admin" className="flex items-center gap-2">
             <Logo className="h-8 w-8" />
             <span className="font-display text-lg">Admin</span>
           </Link>
-          <button onClick={signOut} className="text-xs text-muted-foreground"><LogOut className="size-4" /></button>
+          <button onClick={signOut} aria-label="Sign out" className="grid size-9 place-items-center rounded-full border border-border text-muted-foreground"><LogOut className="size-4" /></button>
         </header>
         <main className="p-6 md:p-10">
+          <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-1.5 text-xs text-muted-foreground">
+            <Link to="/" className="inline-flex items-center gap-1 hover:text-foreground"><Home className="size-3.5" /> Site</Link>
+            <ChevronRight className="size-3.5" />
+            <Link to="/admin" className="hover:text-foreground">Admin</Link>
+            {crumb.to !== "/admin" && (
+              <>
+                <ChevronRight className="size-3.5" />
+                <span className="text-foreground">{crumb.label}</span>
+              </>
+            )}
+          </nav>
           <Outlet />
         </main>
       </div>
