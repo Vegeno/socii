@@ -3,6 +3,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { useState } from "react";
 import { Phone, MessageCircle, Mail } from "lucide-react";
 import { SiteLayout } from "@/components/socii/SiteLayout";
+import { Reveal } from "@/components/socii/Reveal";
 import { sendContactMessage } from "@/lib/tracking.functions";
 import { SOCII_PHONE, SOCII_EMAIL, whatsappLink } from "@/lib/format";
 
@@ -47,9 +48,14 @@ function ContactPage() {
   return (
     <SiteLayout>
       <section className="container-socii py-20 md:py-28 max-w-5xl">
-        <p className="chip mb-5">Say hello</p>
-        <h1 className="font-display text-4xl md:text-6xl">Let's talk.</h1>
-        <p className="mt-4 text-muted-foreground max-w-xl">Questions, partnerships, or business listings — we're here.</p>
+        <Reveal variant="fade-up"><p className="chip mb-5">Say hello</p></Reveal>
+        <Reveal variant="fade-up" delay={60}>
+          <h1 className="hero-title-dark text-5xl md:text-7xl">Let's talk.</h1>
+        </Reveal>
+        <Reveal variant="fade-up" delay={150}>
+          <p className="mt-4 text-muted-foreground max-w-xl">Questions, partnerships, or business listings — we're here.</p>
+        </Reveal>
+
 
         <div className="mt-12 grid gap-10 lg:grid-cols-5">
           <div className="lg:col-span-2 space-y-4">

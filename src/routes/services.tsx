@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { SiteLayout } from "@/components/socii/SiteLayout";
 import { ServiceCard } from "@/components/socii/ListingCard";
+import { Reveal } from "@/components/socii/Reveal";
 import { listServices, listAllCategories, listAllLocations } from "@/lib/listings.functions";
 
 const q = queryOptions({ queryKey: ["all-services"], queryFn: () => listServices({ data: { limit: 60 } }) });
@@ -34,24 +35,32 @@ function ServicesPage() {
   return (
     <SiteLayout>
       <section className="container-socii pt-16 pb-10 md:pt-24">
-        <p className="chip mb-4">Pillar one</p>
-        <h1 className="font-display text-4xl md:text-5xl text-foreground">Services worth your time</h1>
-        <p className="mt-3 text-muted-foreground max-w-2xl">A hand-picked directory of hotels, restaurants and salons across Nigeria.</p>
-        <div className="mt-8 flex flex-wrap gap-2">
-          {serviceCats.map((c: any) => (
-            <Link key={c.id} to="/category/$slug" params={{ slug: c.slug }} className="rounded-full border border-border px-4 py-1.5 text-sm hover:border-primary/40 hover:text-primary transition">{c.name}</Link>
-          ))}
-          {locations.map((l: any) => (
-            <Link key={l.id} to="/location/$slug" params={{ slug: l.slug }} className="rounded-full border border-border px-4 py-1.5 text-sm hover:border-primary/40 hover:text-primary transition">{l.name}</Link>
-          ))}
-        </div>
+        <Reveal variant="fade-up"><p className="chip mb-4">Pillar one</p></Reveal>
+        <Reveal variant="fade-up" delay={60}>
+          <h1 className="hero-title-dark text-5xl md:text-7xl">Services worth your time</h1>
+        </Reveal>
+        <Reveal variant="fade-up" delay={150}>
+          <p className="mt-4 text-muted-foreground max-w-2xl">A hand-picked directory of hotels, restaurants and salons across Nigeria.</p>
+        </Reveal>
+        <Reveal variant="fade-up" delay={220}>
+          <div className="mt-8 flex flex-wrap gap-2">
+            {serviceCats.map((c: any) => (
+              <Link key={c.id} to="/category/$slug" params={{ slug: c.slug }} className="rounded-full border border-border px-4 py-1.5 text-sm hover:border-primary/40 hover:text-primary transition">{c.name}</Link>
+            ))}
+            {locations.map((l: any) => (
+              <Link key={l.id} to="/location/$slug" params={{ slug: l.slug }} className="rounded-full border border-border px-4 py-1.5 text-sm hover:border-primary/40 hover:text-primary transition">{l.name}</Link>
+            ))}
+          </div>
+        </Reveal>
       </section>
       <section className="container-socii pb-24">
         {services.length === 0 ? (
           <p className="text-muted-foreground py-10">No services yet.</p>
         ) : (
           <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {services.map((s: any) => <ServiceCard key={s.id} s={s} />)}
+            {services.map((s: any, i: number) => (
+              <Reveal key={s.id} variant="fade-up" delay={(i % 8) * 50}><ServiceCard s={s} /></Reveal>
+            ))}
           </div>
         )}
       </section>
