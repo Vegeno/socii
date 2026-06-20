@@ -33,15 +33,15 @@ function Home() {
       <CategoriesStrip categories={data.categories} />
       <ListingSection title="Featured services" subtitle="Hand-picked stays, tables and salons" link={{ to: "/services", label: "All services" }}>
         <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
-          {(data.featuredServices.length ? data.featuredServices : data.newServices).slice(0, 6).map((s: any) => (
-            <ServiceCard key={s.id} s={s} />
+          {(data.featuredServices.length ? data.featuredServices : data.newServices).slice(0, 6).map((s: any, i: number) => (
+            <Reveal key={s.id} variant="fade-up" delay={i * 70}><ServiceCard s={s} /></Reveal>
           ))}
         </div>
       </ListingSection>
       <ListingSection title="Featured products" subtitle="Editor-curated commodities worth buying" link={{ to: "/products", label: "All products" }}>
         <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
-          {(data.featuredProducts.length ? data.featuredProducts : data.newProducts).slice(0, 6).map((p: any) => (
-            <ProductCard key={p.id} p={p} />
+          {(data.featuredProducts.length ? data.featuredProducts : data.newProducts).slice(0, 6).map((p: any, i: number) => (
+            <Reveal key={p.id} variant="fade-up" delay={i * 70}><ProductCard p={p} /></Reveal>
           ))}
         </div>
       </ListingSection>
