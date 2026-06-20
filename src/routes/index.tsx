@@ -1,9 +1,10 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { useState } from "react";
-import { ArrowRight, Search, Sparkles, Building2, ShoppingBag, Compass } from "lucide-react";
+import { ArrowRight, Search, Building2, ShoppingBag, Compass } from "lucide-react";
 import { SiteLayout } from "@/components/socii/SiteLayout";
 import { ProductCard, ServiceCard } from "@/components/socii/ListingCard";
+import { Reveal } from "@/components/socii/Reveal";
 import { getHomepage } from "@/lib/listings.functions";
 import heroAsset from "@/assets/socii-hero.jpg.asset.json";
 
@@ -63,29 +64,32 @@ function Hero() {
         <div className="absolute inset-0 bg-gradient-to-b from-[oklch(0.22_0.08_305)]/85 via-[oklch(0.28_0.10_310)]/75 to-[oklch(0.22_0.08_305)]/90" />
       </div>
       <div className="container-socii pt-20 pb-24 md:pt-32 md:pb-36 text-center">
-        <span className="chip mb-6 backdrop-blur-sm">
-          <Sparkles className="size-3.5" /> Built for Nigeria, designed for the world
-        </span>
-        <h1 className="font-display text-4xl sm:text-5xl md:text-7xl text-white tracking-tight max-w-4xl mx-auto leading-[1.05]">
-          Discover the best <em className="italic font-normal text-gold">services</em> &amp; <em className="italic font-normal text-gold">products</em> in Nigeria.
-        </h1>
-        <p className="mt-6 text-white/80 text-base md:text-lg max-w-2xl mx-auto">
-          Socii brings together hand-picked hotels, restaurants, salons, gadgets and fashion — so you spend less time searching and more time enjoying.
-        </p>
-        <form
-          onSubmit={(e) => { e.preventDefault(); navigate({ to: "/search", search: { q } as any }); }}
-          className="mt-10 mx-auto flex max-w-2xl items-center gap-2 rounded-full bg-white/95 p-1.5 shadow-2xl"
-        >
-          <Search className="ml-4 size-5 text-muted-foreground" />
-          <input
-            value={q}
-            onChange={(e) => setQ(e.target.value)}
-            placeholder="Search hotels in Abuja, iPhone 15, fashion…"
-            className="flex-1 bg-transparent px-2 py-3 text-sm text-foreground outline-none placeholder:text-muted-foreground"
-            aria-label="Search Socii"
-          />
-          <button className="rounded-full bg-primary px-5 py-3 text-sm font-medium text-primary-foreground hover:opacity-90">Search</button>
-        </form>
+        <Reveal variant="fade-up">
+          <h1 className="hero-title text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-white max-w-5xl mx-auto">
+            Discover the best <em className="not-italic text-gold">services</em> &amp; <em className="not-italic text-gold">products</em> in Nigeria.
+          </h1>
+        </Reveal>
+        <Reveal variant="fade-up" delay={120}>
+          <p className="mt-6 text-white/85 text-base md:text-lg max-w-2xl mx-auto">
+            Socii brings together hand-picked hotels, restaurants, salons, gadgets and fashion — so you spend less time searching and more time enjoying.
+          </p>
+        </Reveal>
+        <Reveal variant="fade-up" delay={240}>
+          <form
+            onSubmit={(e) => { e.preventDefault(); navigate({ to: "/search", search: { q } as any }); }}
+            className="mt-10 mx-auto flex max-w-2xl items-center gap-2 rounded-full bg-white/95 p-1.5 shadow-2xl"
+          >
+            <Search className="ml-4 size-5 text-muted-foreground" />
+            <input
+              value={q}
+              onChange={(e) => setQ(e.target.value)}
+              placeholder="Search hotels in Abuja, iPhone 15, fashion…"
+              className="flex-1 bg-transparent px-2 py-3 text-sm text-foreground outline-none placeholder:text-muted-foreground"
+              aria-label="Search Socii"
+            />
+            <button className="rounded-full bg-primary px-5 py-3 text-sm font-medium text-primary-foreground hover:opacity-90">Search</button>
+          </form>
+        </Reveal>
       </div>
     </section>
   );
