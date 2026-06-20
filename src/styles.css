@@ -44,6 +44,7 @@
   --color-surface-elevated: var(--surface-elevated);
 
   --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-hero: "Bricolage Grotesque", "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
 
   --shadow-elegant: 0 24px 60px -24px color-mix(in oklab, var(--primary) 28%, transparent);
@@ -169,3 +170,40 @@
   color: var(--primary);
 }
 .dark .chip { background: color-mix(in oklab, var(--primary) 22%, transparent); color: var(--primary-foreground); }
+
+@utility hero-title {
+  font-family: var(--font-hero);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+  text-wrap: balance;
+  text-shadow:
+    0 0 18px color-mix(in oklab, white 55%, transparent),
+    0 0 38px color-mix(in oklab, white 25%, transparent);
+}
+.dark .hero-title {
+  text-shadow:
+    0 0 22px color-mix(in oklab, white 35%, transparent),
+    0 0 48px color-mix(in oklab, white 18%, transparent);
+}
+
+@utility hero-title-dark {
+  font-family: var(--font-hero);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.04;
+  text-wrap: balance;
+  color: var(--foreground);
+  text-shadow:
+    0 0 22px color-mix(in oklab, white 40%, transparent),
+    0 0 44px color-mix(in oklab, white 18%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
