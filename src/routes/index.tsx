@@ -99,20 +99,24 @@ function Pillars() {
   return (
     <section className="container-socii py-20 md:py-28">
       <div className="grid gap-10 md:grid-cols-2">
-        <PillarCard
-          icon={<Building2 className="size-6" />}
-          label="Pillar one"
-          title="Services"
-          desc="Hotels, restaurants, salons and more — the places worth your time, vetted by people who care about taste."
-          to="/services"
-        />
-        <PillarCard
-          icon={<ShoppingBag className="size-6" />}
-          label="Pillar two"
-          title="Products"
-          desc="Phones, laptops, fashion and lifestyle picks worth buying, with affiliate links to trusted partners."
-          to="/products"
-        />
+        <Reveal variant="slide-right" delay={0}>
+          <PillarCard
+            icon={<Building2 className="size-6" />}
+            label="Pillar one"
+            title="Services"
+            desc="Hotels, restaurants, salons and more — the places worth your time, vetted by people who care about taste."
+            to="/services"
+          />
+        </Reveal>
+        <Reveal variant="slide-left" delay={80}>
+          <PillarCard
+            icon={<ShoppingBag className="size-6" />}
+            label="Pillar two"
+            title="Products"
+            desc="Phones, laptops, fashion and lifestyle picks worth buying, with affiliate links to trusted partners."
+            to="/products"
+          />
+        </Reveal>
       </div>
     </section>
   );
@@ -120,7 +124,7 @@ function Pillars() {
 
 function PillarCard({ icon, label, title, desc, to }: any) {
   return (
-    <Link to={to} className="group relative overflow-hidden rounded-3xl border border-border bg-card p-8 md:p-10 shadow-soft transition hover:shadow-elegant">
+    <Link to={to} className="group relative block overflow-hidden rounded-3xl border border-border bg-card p-8 md:p-10 shadow-soft transition hover:shadow-elegant">
       <div className="absolute -right-12 -top-12 size-48 rounded-full bg-primary/10 blur-3xl transition group-hover:bg-primary/20" />
       <div className="relative">
         <span className="inline-flex size-12 items-center justify-center rounded-2xl bg-primary text-primary-foreground">{icon}</span>
@@ -139,14 +143,16 @@ function CategoriesStrip({ categories }: { categories: any[] }) {
   if (!categories.length) return null;
   return (
     <section className="container-socii pb-20 md:pb-28">
-      <SectionHeader title="Popular categories" subtitle="Start your discovery here" />
+      <Reveal variant="fade-up"><SectionHeader title="Popular categories" subtitle="Start your discovery here" /></Reveal>
       <div className="mt-10 grid gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6">
-        {categories.slice(0, 6).map((c: any) => (
-          <Link key={c.id} to="/category/$slug" params={{ slug: c.slug }} className="group flex flex-col items-center rounded-2xl border border-border bg-card p-6 transition hover:shadow-soft hover:border-primary/40">
-            <span className="grid size-12 place-items-center rounded-xl bg-primary-soft text-primary"><Compass className="size-5" /></span>
-            <p className="mt-4 font-display text-base text-foreground">{c.name}</p>
-            <p className="mt-1 text-xs text-muted-foreground capitalize">{c.type}</p>
-          </Link>
+        {categories.slice(0, 6).map((c: any, i: number) => (
+          <Reveal key={c.id} variant="fade-up" delay={i * 60}>
+            <Link to="/category/$slug" params={{ slug: c.slug }} className="group flex flex-col items-center rounded-2xl border border-border bg-card p-6 transition hover:shadow-soft hover:border-primary/40">
+              <span className="grid size-12 place-items-center rounded-xl bg-primary-soft text-primary"><Compass className="size-5" /></span>
+              <p className="mt-4 font-display text-base text-foreground">{c.name}</p>
+              <p className="mt-1 text-xs text-muted-foreground capitalize">{c.type}</p>
+            </Link>
+          </Reveal>
         ))}
       </div>
     </section>
@@ -157,17 +163,19 @@ function CitiesSection({ locations }: { locations: any[] }) {
   if (!locations.length) return null;
   return (
     <section className="container-socii py-20 md:py-28">
-      <SectionHeader title="Explore by city" subtitle="From Lagos to Calabar — discovery, neighbourhood by neighbourhood" />
+      <Reveal variant="fade-up"><SectionHeader title="Explore by city" subtitle="From Lagos to Calabar — discovery, neighbourhood by neighbourhood" /></Reveal>
       <div className="mt-10 grid gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-        {locations.map((l: any) => (
-          <Link key={l.id} to="/location/$slug" params={{ slug: l.slug }} className="group relative aspect-[5/3] overflow-hidden rounded-2xl border border-border">
-            <img loading="lazy" src={l.image_url || `https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=1200&q=60`} alt={l.name} className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105" />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-            <div className="absolute inset-x-0 bottom-0 p-5 text-white">
-              <p className="text-xs uppercase tracking-widest text-white/70">{l.region}</p>
-              <p className="font-display text-2xl">{l.name}</p>
-            </div>
-          </Link>
+        {locations.map((l: any, i: number) => (
+          <Reveal key={l.id} variant="scale-in" delay={i * 60}>
+            <Link to="/location/$slug" params={{ slug: l.slug }} className="group relative block aspect-[5/3] overflow-hidden rounded-2xl border border-border">
+              <img loading="lazy" src={l.image_url || `https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=1200&q=60`} alt={l.name} className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 p-5 text-white">
+                <p className="text-xs uppercase tracking-widest text-white/70">{l.region}</p>
+                <p className="font-display text-2xl">{l.name}</p>
+              </div>
+            </Link>
+          </Reveal>
         ))}
       </div>
     </section>
@@ -193,7 +201,7 @@ function SectionHeader({ title, subtitle, link }: { title: string; subtitle?: st
 function ListingSection({ title, subtitle, link, children }: { title: string; subtitle?: string; link?: any; children: React.ReactNode }) {
   return (
     <section className="container-socii py-20 md:py-28">
-      <SectionHeader title={title} subtitle={subtitle} link={link} />
+      <Reveal variant="fade-up"><SectionHeader title={title} subtitle={subtitle} link={link} /></Reveal>
       <div className="mt-12">{children}</div>
     </section>
   );
