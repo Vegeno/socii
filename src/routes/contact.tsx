@@ -3,6 +3,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { useState } from "react";
 import { Phone, MessageCircle, Mail } from "lucide-react";
 import { SiteLayout } from "@/components/socii/SiteLayout";
+import { Reveal } from "@/components/socii/Reveal";
 import { sendContactMessage } from "@/lib/tracking.functions";
 import { SOCII_PHONE, SOCII_EMAIL, whatsappLink } from "@/lib/format";
 
