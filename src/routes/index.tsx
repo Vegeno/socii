@@ -1,12 +1,14 @@
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
-import { useState } from "react";
-import { ArrowRight, Search, Building2, ShoppingBag, Compass } from "lucide-react";
+import { ArrowRight, Building2, ShoppingBag, Compass } from "lucide-react";
 import { SiteLayout } from "@/components/socii/SiteLayout";
 import { ProductCard, ServiceCard } from "@/components/socii/ListingCard";
 import { Reveal } from "@/components/socii/Reveal";
+import { HeroSearch } from "@/components/socii/HeroSearch";
+import { PartnerMarquee } from "@/components/socii/PartnerMarquee";
 import { getHomepage } from "@/lib/listings.functions";
 import heroAsset from "@/assets/socii-hero.jpg.asset.json";
+
 
 const homepageQuery = queryOptions({ queryKey: ["homepage"], queryFn: () => getHomepage() });
 
