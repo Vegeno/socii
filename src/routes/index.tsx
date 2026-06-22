@@ -31,6 +31,7 @@ function Home() {
   return (
     <SiteLayout>
       <Hero />
+      <PartnerMarquee />
       <Pillars />
       <CategoriesStrip categories={data.categories} />
       <ListingSection title="Featured services" subtitle="Hand-picked stays, tables and salons" link={{ to: "/services", label: "All services" }}>
@@ -53,17 +54,16 @@ function Home() {
 }
 
 function Hero() {
-  const navigate = useNavigate();
-  const [q, setQ] = useState("");
   return (
     <section className="relative overflow-hidden">
       <div className="absolute inset-0 -z-10">
         <img
           src={heroAsset.url}
           alt=""
-          className="h-full w-full object-cover opacity-60 dark:opacity-50"
+          className="h-full w-full object-cover"
+          fetchPriority="high"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-[oklch(0.22_0.08_305)]/85 via-[oklch(0.28_0.10_310)]/75 to-[oklch(0.22_0.08_305)]/90" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[oklch(0.22_0.08_305)]/80 via-[oklch(0.28_0.10_310)]/65 to-[oklch(0.22_0.08_305)]/85" />
       </div>
       <div className="container-socii pt-20 pb-24 md:pt-32 md:pb-36 text-center">
         <Reveal variant="fade-up">
@@ -77,25 +77,15 @@ function Hero() {
           </p>
         </Reveal>
         <Reveal variant="fade-up" delay={240}>
-          <form
-            onSubmit={(e) => { e.preventDefault(); navigate({ to: "/search", search: { q } as any }); }}
-            className="mt-10 mx-auto flex max-w-2xl items-center gap-2 rounded-full bg-white/95 p-1.5 shadow-2xl"
-          >
-            <Search className="ml-4 size-5 text-muted-foreground" />
-            <input
-              value={q}
-              onChange={(e) => setQ(e.target.value)}
-              placeholder="Search hotels in Abuja, iPhone 15, fashion…"
-              className="flex-1 bg-transparent px-2 py-3 text-sm text-foreground outline-none placeholder:text-muted-foreground"
-              aria-label="Search Socii"
-            />
-            <button className="rounded-full bg-primary px-5 py-3 text-sm font-medium text-primary-foreground hover:opacity-90">Search</button>
-          </form>
+          <div className="mt-10">
+            <HeroSearch />
+          </div>
         </Reveal>
       </div>
     </section>
   );
 }
+
 
 function Pillars() {
   return (
