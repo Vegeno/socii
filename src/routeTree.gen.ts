@@ -14,6 +14,7 @@ import { Route as ServicesRouteImport } from './routes/services'
 import { Route as SearchRouteImport } from './routes/search'
 import { Route as ProductsRouteImport } from './routes/products'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as OfflineRouteImport } from './routes/offline'
 import { Route as LocationsRouteImport } from './routes/locations'
 import { Route as EditorialPolicyRouteImport } from './routes/editorial-policy'
 import { Route as ContactRouteImport } from './routes/contact'
@@ -68,6 +69,11 @@ const ProductsRoute = ProductsRouteImport.update({
 const PrivacyRoute = PrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OfflineRoute = OfflineRouteImport.update({
+  id: '/offline',
+  path: '/offline',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LocationsRoute = LocationsRouteImport.update({
@@ -243,6 +249,7 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/editorial-policy': typeof EditorialPolicyRoute
   '/locations': typeof LocationsRoute
+  '/offline': typeof OfflineRoute
   '/privacy': typeof PrivacyRoute
   '/products': typeof ProductsRoute
   '/search': typeof SearchRoute
@@ -279,6 +286,7 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/editorial-policy': typeof EditorialPolicyRoute
   '/locations': typeof LocationsRoute
+  '/offline': typeof OfflineRoute
   '/privacy': typeof PrivacyRoute
   '/products': typeof ProductsRoute
   '/search': typeof SearchRoute
@@ -316,6 +324,7 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/editorial-policy': typeof EditorialPolicyRoute
   '/locations': typeof LocationsRoute
+  '/offline': typeof OfflineRoute
   '/privacy': typeof PrivacyRoute
   '/products': typeof ProductsRoute
   '/search': typeof SearchRoute
@@ -354,6 +363,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/editorial-policy'
     | '/locations'
+    | '/offline'
     | '/privacy'
     | '/products'
     | '/search'
@@ -390,6 +400,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/editorial-policy'
     | '/locations'
+    | '/offline'
     | '/privacy'
     | '/products'
     | '/search'
@@ -426,6 +437,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/editorial-policy'
     | '/locations'
+    | '/offline'
     | '/privacy'
     | '/products'
     | '/search'
@@ -464,6 +476,7 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   EditorialPolicyRoute: typeof EditorialPolicyRoute
   LocationsRoute: typeof LocationsRoute
+  OfflineRoute: typeof OfflineRoute
   PrivacyRoute: typeof PrivacyRoute
   ProductsRoute: typeof ProductsRoute
   SearchRoute: typeof SearchRoute
@@ -510,6 +523,13 @@ declare module '@tanstack/react-router' {
       path: '/privacy'
       fullPath: '/privacy'
       preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/offline': {
+      id: '/offline'
+      path: '/offline'
+      fullPath: '/offline'
+      preLoaderRoute: typeof OfflineRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/locations': {
@@ -813,6 +833,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   EditorialPolicyRoute: EditorialPolicyRoute,
   LocationsRoute: LocationsRoute,
+  OfflineRoute: OfflineRoute,
   PrivacyRoute: PrivacyRoute,
   ProductsRoute: ProductsRoute,
   SearchRoute: SearchRoute,
