@@ -31,8 +31,8 @@ export function Header() {
           ))}
         </nav>
         <div className="flex items-center gap-2">
-          <Link to="/search" className="hidden sm:inline-flex items-center gap-2 rounded-full border border-border px-3.5 py-2 text-xs text-muted-foreground hover:text-foreground hover:border-primary/40 transition">
-            <Search className="size-3.5" /> Search
+          <Link to="/search" aria-label="Search" className="grid size-9 place-items-center rounded-full border border-border text-muted-foreground hover:text-foreground hover:border-primary/40 transition">
+            <Search className="size-4" />
           </Link>
           <a href={`tel:${SOCII_PHONE.replace(/\s+/g, "")}`} className="hidden md:inline-flex items-center gap-2 text-xs text-muted-foreground hover:text-foreground">
             <Phone className="size-3.5" /> {SOCII_PHONE}
