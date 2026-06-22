@@ -1,0 +1,33 @@
+{
+  "name": "Socii — Discover trusted services & products",
+  "short_name": "Socii",
+  "description": "A premium discovery platform for trusted Nigerian services and products.",
+  "start_url": "/?utm_source=pwa",
+  "id": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#3a1f57",
+  "background_color": "#3a1f57",
+  "categories": ["shopping", "lifestyle", "business"],
+  "icons": [
+    {
+      "src": "/__l5e/assets-v1/2ce95b9c-2b49-4d7e-8e47-77115bc54c9d/socii-logo-transparent.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/__l5e/assets-v1/2ce95b9c-2b49-4d7e-8e47-77115bc54c9d/socii-logo-transparent.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/__l5e/assets-v1/2ce95b9c-2b49-4d7e-8e47-77115bc54c9d/socii-logo-transparent.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
