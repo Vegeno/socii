@@ -40,6 +40,7 @@ import { Route as AuthenticatedAdminContactMessagesRouteImport } from './routes/
 import { Route as AuthenticatedAdminCategoriesRouteImport } from './routes/_authenticated/admin.categories'
 import { Route as AuthenticatedAdminAnalyticsRouteImport } from './routes/_authenticated/admin.analytics'
 import { Route as AuthenticatedAdminAffiliateLinksRouteImport } from './routes/_authenticated/admin.affiliate-links'
+import { Route as AuthenticatedAdminAdminApplicationsRouteImport } from './routes/_authenticated/admin.admin-applications'
 import { Route as AuthenticatedAdminServicesIdRouteImport } from './routes/_authenticated/admin.services.$id'
 import { Route as AuthenticatedAdminProductsIdRouteImport } from './routes/_authenticated/admin.products.$id'
 
@@ -207,6 +208,12 @@ const AuthenticatedAdminAffiliateLinksRoute =
     path: '/affiliate-links',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
+const AuthenticatedAdminAdminApplicationsRoute =
+  AuthenticatedAdminAdminApplicationsRouteImport.update({
+    id: '/admin-applications',
+    path: '/admin-applications',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
 const AuthenticatedAdminServicesIdRoute =
   AuthenticatedAdminServicesIdRouteImport.update({
     id: '/$id',
@@ -239,6 +246,7 @@ export interface FileRoutesByFullPath {
   '/location/$slug': typeof LocationSlugRoute
   '/product/$slug': typeof ProductSlugRoute
   '/service/$slug': typeof ServiceSlugRoute
+  '/admin/admin-applications': typeof AuthenticatedAdminAdminApplicationsRoute
   '/admin/affiliate-links': typeof AuthenticatedAdminAffiliateLinksRoute
   '/admin/analytics': typeof AuthenticatedAdminAnalyticsRoute
   '/admin/categories': typeof AuthenticatedAdminCategoriesRoute
@@ -272,6 +280,7 @@ export interface FileRoutesByTo {
   '/location/$slug': typeof LocationSlugRoute
   '/product/$slug': typeof ProductSlugRoute
   '/service/$slug': typeof ServiceSlugRoute
+  '/admin/admin-applications': typeof AuthenticatedAdminAdminApplicationsRoute
   '/admin/affiliate-links': typeof AuthenticatedAdminAffiliateLinksRoute
   '/admin/analytics': typeof AuthenticatedAdminAnalyticsRoute
   '/admin/categories': typeof AuthenticatedAdminCategoriesRoute
@@ -308,6 +317,7 @@ export interface FileRoutesById {
   '/location/$slug': typeof LocationSlugRoute
   '/product/$slug': typeof ProductSlugRoute
   '/service/$slug': typeof ServiceSlugRoute
+  '/_authenticated/admin/admin-applications': typeof AuthenticatedAdminAdminApplicationsRoute
   '/_authenticated/admin/affiliate-links': typeof AuthenticatedAdminAffiliateLinksRoute
   '/_authenticated/admin/analytics': typeof AuthenticatedAdminAnalyticsRoute
   '/_authenticated/admin/categories': typeof AuthenticatedAdminCategoriesRoute
@@ -344,6 +354,7 @@ export interface FileRouteTypes {
     | '/location/$slug'
     | '/product/$slug'
     | '/service/$slug'
+    | '/admin/admin-applications'
     | '/admin/affiliate-links'
     | '/admin/analytics'
     | '/admin/categories'
@@ -377,6 +388,7 @@ export interface FileRouteTypes {
     | '/location/$slug'
     | '/product/$slug'
     | '/service/$slug'
+    | '/admin/admin-applications'
     | '/admin/affiliate-links'
     | '/admin/analytics'
     | '/admin/categories'
@@ -412,6 +424,7 @@ export interface FileRouteTypes {
     | '/location/$slug'
     | '/product/$slug'
     | '/service/$slug'
+    | '/_authenticated/admin/admin-applications'
     | '/_authenticated/admin/affiliate-links'
     | '/_authenticated/admin/analytics'
     | '/_authenticated/admin/categories'
@@ -668,6 +681,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminAffiliateLinksRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
+    '/_authenticated/admin/admin-applications': {
+      id: '/_authenticated/admin/admin-applications'
+      path: '/admin-applications'
+      fullPath: '/admin/admin-applications'
+      preLoaderRoute: typeof AuthenticatedAdminAdminApplicationsRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
     '/_authenticated/admin/services/$id': {
       id: '/_authenticated/admin/services/$id'
       path: '/$id'
@@ -714,6 +734,7 @@ const AuthenticatedAdminServicesRouteWithChildren =
   )
 
 interface AuthenticatedAdminRouteChildren {
+  AuthenticatedAdminAdminApplicationsRoute: typeof AuthenticatedAdminAdminApplicationsRoute
   AuthenticatedAdminAffiliateLinksRoute: typeof AuthenticatedAdminAffiliateLinksRoute
   AuthenticatedAdminAnalyticsRoute: typeof AuthenticatedAdminAnalyticsRoute
   AuthenticatedAdminCategoriesRoute: typeof AuthenticatedAdminCategoriesRoute
@@ -729,6 +750,8 @@ interface AuthenticatedAdminRouteChildren {
 }
 
 const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
+  AuthenticatedAdminAdminApplicationsRoute:
+    AuthenticatedAdminAdminApplicationsRoute,
   AuthenticatedAdminAffiliateLinksRoute: AuthenticatedAdminAffiliateLinksRoute,
   AuthenticatedAdminAnalyticsRoute: AuthenticatedAdminAnalyticsRoute,
   AuthenticatedAdminCategoriesRoute: AuthenticatedAdminCategoriesRoute,
