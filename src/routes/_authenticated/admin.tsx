@@ -1,6 +1,6 @@
 import { createFileRoute, Outlet, Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
-import { LayoutDashboard, Package, Building2, Tags, MapPin, Megaphone, BarChart3, LogOut, Moon, Sun, Link2, Mail, Users, ImageIcon, Menu, X, ChevronRight, Home } from "lucide-react";
+import { LayoutDashboard, Package, Building2, Tags, MapPin, Megaphone, BarChart3, LogOut, Moon, Sun, Link2, Mail, Users, ImageIcon, Menu, X, ChevronRight, Home, Handshake, UserPlus, KeyRound } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useTheme } from "@/lib/theme";
 import { Logo } from "@/components/socii/Logo";
@@ -17,11 +17,15 @@ const nav = [
   { to: "/admin/locations", label: "Cities", icon: MapPin },
   { to: "/admin/affiliate-links", label: "Affiliate links", icon: Link2 },
   { to: "/admin/promotions", label: "Promotions", icon: Megaphone },
+  { to: "/admin/partners", label: "Partners", icon: Handshake },
   { to: "/admin/media", label: "Media", icon: ImageIcon },
   { to: "/admin/contact-messages", label: "Messages", icon: Mail },
   { to: "/admin/newsletter", label: "Subscribers", icon: Users },
   { to: "/admin/analytics", label: "Analytics", icon: BarChart3 },
+  { to: "/admin/admin-applications", label: "Admin applications", icon: UserPlus },
+  { to: "/admin/password-resets", label: "Password resets", icon: KeyRound },
 ];
+
 
 function AdminLayout() {
   const navigate = useNavigate();
