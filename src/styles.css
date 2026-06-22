@@ -199,6 +199,11 @@
     0 0 44px color-mix(in oklab, white 18%, transparent);
 }
 
+@keyframes socii-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.001ms !important;
@@ -207,3 +212,4 @@
     scroll-behavior: auto !important;
   }
 }
+

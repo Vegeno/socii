@@ -14,6 +14,7 @@ import { Route as ServicesRouteImport } from './routes/services'
 import { Route as SearchRouteImport } from './routes/search'
 import { Route as ProductsRouteImport } from './routes/products'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as OfflineRouteImport } from './routes/offline'
 import { Route as LocationsRouteImport } from './routes/locations'
 import { Route as EditorialPolicyRouteImport } from './routes/editorial-policy'
 import { Route as ContactRouteImport } from './routes/contact'
@@ -32,6 +33,8 @@ import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authentic
 import { Route as AuthenticatedAdminServicesRouteImport } from './routes/_authenticated/admin.services'
 import { Route as AuthenticatedAdminPromotionsRouteImport } from './routes/_authenticated/admin.promotions'
 import { Route as AuthenticatedAdminProductsRouteImport } from './routes/_authenticated/admin.products'
+import { Route as AuthenticatedAdminPasswordResetsRouteImport } from './routes/_authenticated/admin.password-resets'
+import { Route as AuthenticatedAdminPartnersRouteImport } from './routes/_authenticated/admin.partners'
 import { Route as AuthenticatedAdminNewsletterRouteImport } from './routes/_authenticated/admin.newsletter'
 import { Route as AuthenticatedAdminMediaRouteImport } from './routes/_authenticated/admin.media'
 import { Route as AuthenticatedAdminLocationsRouteImport } from './routes/_authenticated/admin.locations'
@@ -39,6 +42,7 @@ import { Route as AuthenticatedAdminContactMessagesRouteImport } from './routes/
 import { Route as AuthenticatedAdminCategoriesRouteImport } from './routes/_authenticated/admin.categories'
 import { Route as AuthenticatedAdminAnalyticsRouteImport } from './routes/_authenticated/admin.analytics'
 import { Route as AuthenticatedAdminAffiliateLinksRouteImport } from './routes/_authenticated/admin.affiliate-links'
+import { Route as AuthenticatedAdminAdminApplicationsRouteImport } from './routes/_authenticated/admin.admin-applications'
 import { Route as AuthenticatedAdminServicesIdRouteImport } from './routes/_authenticated/admin.services.$id'
 import { Route as AuthenticatedAdminProductsIdRouteImport } from './routes/_authenticated/admin.products.$id'
 
@@ -65,6 +69,11 @@ const ProductsRoute = ProductsRouteImport.update({
 const PrivacyRoute = PrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OfflineRoute = OfflineRouteImport.update({
+  id: '/offline',
+  path: '/offline',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LocationsRoute = LocationsRouteImport.update({
@@ -159,6 +168,18 @@ const AuthenticatedAdminProductsRoute =
     path: '/products',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
+const AuthenticatedAdminPasswordResetsRoute =
+  AuthenticatedAdminPasswordResetsRouteImport.update({
+    id: '/password-resets',
+    path: '/password-resets',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminPartnersRoute =
+  AuthenticatedAdminPartnersRouteImport.update({
+    id: '/partners',
+    path: '/partners',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
 const AuthenticatedAdminNewsletterRoute =
   AuthenticatedAdminNewsletterRouteImport.update({
     id: '/newsletter',
@@ -200,6 +221,12 @@ const AuthenticatedAdminAffiliateLinksRoute =
     path: '/affiliate-links',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
+const AuthenticatedAdminAdminApplicationsRoute =
+  AuthenticatedAdminAdminApplicationsRouteImport.update({
+    id: '/admin-applications',
+    path: '/admin-applications',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
 const AuthenticatedAdminServicesIdRoute =
   AuthenticatedAdminServicesIdRouteImport.update({
     id: '/$id',
@@ -222,6 +249,7 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/editorial-policy': typeof EditorialPolicyRoute
   '/locations': typeof LocationsRoute
+  '/offline': typeof OfflineRoute
   '/privacy': typeof PrivacyRoute
   '/products': typeof ProductsRoute
   '/search': typeof SearchRoute
@@ -232,6 +260,7 @@ export interface FileRoutesByFullPath {
   '/location/$slug': typeof LocationSlugRoute
   '/product/$slug': typeof ProductSlugRoute
   '/service/$slug': typeof ServiceSlugRoute
+  '/admin/admin-applications': typeof AuthenticatedAdminAdminApplicationsRoute
   '/admin/affiliate-links': typeof AuthenticatedAdminAffiliateLinksRoute
   '/admin/analytics': typeof AuthenticatedAdminAnalyticsRoute
   '/admin/categories': typeof AuthenticatedAdminCategoriesRoute
@@ -239,6 +268,8 @@ export interface FileRoutesByFullPath {
   '/admin/locations': typeof AuthenticatedAdminLocationsRoute
   '/admin/media': typeof AuthenticatedAdminMediaRoute
   '/admin/newsletter': typeof AuthenticatedAdminNewsletterRoute
+  '/admin/partners': typeof AuthenticatedAdminPartnersRoute
+  '/admin/password-resets': typeof AuthenticatedAdminPasswordResetsRoute
   '/admin/products': typeof AuthenticatedAdminProductsRouteWithChildren
   '/admin/promotions': typeof AuthenticatedAdminPromotionsRoute
   '/admin/services': typeof AuthenticatedAdminServicesRouteWithChildren
@@ -255,6 +286,7 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/editorial-policy': typeof EditorialPolicyRoute
   '/locations': typeof LocationsRoute
+  '/offline': typeof OfflineRoute
   '/privacy': typeof PrivacyRoute
   '/products': typeof ProductsRoute
   '/search': typeof SearchRoute
@@ -264,6 +296,7 @@ export interface FileRoutesByTo {
   '/location/$slug': typeof LocationSlugRoute
   '/product/$slug': typeof ProductSlugRoute
   '/service/$slug': typeof ServiceSlugRoute
+  '/admin/admin-applications': typeof AuthenticatedAdminAdminApplicationsRoute
   '/admin/affiliate-links': typeof AuthenticatedAdminAffiliateLinksRoute
   '/admin/analytics': typeof AuthenticatedAdminAnalyticsRoute
   '/admin/categories': typeof AuthenticatedAdminCategoriesRoute
@@ -271,6 +304,8 @@ export interface FileRoutesByTo {
   '/admin/locations': typeof AuthenticatedAdminLocationsRoute
   '/admin/media': typeof AuthenticatedAdminMediaRoute
   '/admin/newsletter': typeof AuthenticatedAdminNewsletterRoute
+  '/admin/partners': typeof AuthenticatedAdminPartnersRoute
+  '/admin/password-resets': typeof AuthenticatedAdminPasswordResetsRoute
   '/admin/products': typeof AuthenticatedAdminProductsRouteWithChildren
   '/admin/promotions': typeof AuthenticatedAdminPromotionsRoute
   '/admin/services': typeof AuthenticatedAdminServicesRouteWithChildren
@@ -289,6 +324,7 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/editorial-policy': typeof EditorialPolicyRoute
   '/locations': typeof LocationsRoute
+  '/offline': typeof OfflineRoute
   '/privacy': typeof PrivacyRoute
   '/products': typeof ProductsRoute
   '/search': typeof SearchRoute
@@ -299,6 +335,7 @@ export interface FileRoutesById {
   '/location/$slug': typeof LocationSlugRoute
   '/product/$slug': typeof ProductSlugRoute
   '/service/$slug': typeof ServiceSlugRoute
+  '/_authenticated/admin/admin-applications': typeof AuthenticatedAdminAdminApplicationsRoute
   '/_authenticated/admin/affiliate-links': typeof AuthenticatedAdminAffiliateLinksRoute
   '/_authenticated/admin/analytics': typeof AuthenticatedAdminAnalyticsRoute
   '/_authenticated/admin/categories': typeof AuthenticatedAdminCategoriesRoute
@@ -306,6 +343,8 @@ export interface FileRoutesById {
   '/_authenticated/admin/locations': typeof AuthenticatedAdminLocationsRoute
   '/_authenticated/admin/media': typeof AuthenticatedAdminMediaRoute
   '/_authenticated/admin/newsletter': typeof AuthenticatedAdminNewsletterRoute
+  '/_authenticated/admin/partners': typeof AuthenticatedAdminPartnersRoute
+  '/_authenticated/admin/password-resets': typeof AuthenticatedAdminPasswordResetsRoute
   '/_authenticated/admin/products': typeof AuthenticatedAdminProductsRouteWithChildren
   '/_authenticated/admin/promotions': typeof AuthenticatedAdminPromotionsRoute
   '/_authenticated/admin/services': typeof AuthenticatedAdminServicesRouteWithChildren
@@ -324,6 +363,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/editorial-policy'
     | '/locations'
+    | '/offline'
     | '/privacy'
     | '/products'
     | '/search'
@@ -334,6 +374,7 @@ export interface FileRouteTypes {
     | '/location/$slug'
     | '/product/$slug'
     | '/service/$slug'
+    | '/admin/admin-applications'
     | '/admin/affiliate-links'
     | '/admin/analytics'
     | '/admin/categories'
@@ -341,6 +382,8 @@ export interface FileRouteTypes {
     | '/admin/locations'
     | '/admin/media'
     | '/admin/newsletter'
+    | '/admin/partners'
+    | '/admin/password-resets'
     | '/admin/products'
     | '/admin/promotions'
     | '/admin/services'
@@ -357,6 +400,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/editorial-policy'
     | '/locations'
+    | '/offline'
     | '/privacy'
     | '/products'
     | '/search'
@@ -366,6 +410,7 @@ export interface FileRouteTypes {
     | '/location/$slug'
     | '/product/$slug'
     | '/service/$slug'
+    | '/admin/admin-applications'
     | '/admin/affiliate-links'
     | '/admin/analytics'
     | '/admin/categories'
@@ -373,6 +418,8 @@ export interface FileRouteTypes {
     | '/admin/locations'
     | '/admin/media'
     | '/admin/newsletter'
+    | '/admin/partners'
+    | '/admin/password-resets'
     | '/admin/products'
     | '/admin/promotions'
     | '/admin/services'
@@ -390,6 +437,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/editorial-policy'
     | '/locations'
+    | '/offline'
     | '/privacy'
     | '/products'
     | '/search'
@@ -400,6 +448,7 @@ export interface FileRouteTypes {
     | '/location/$slug'
     | '/product/$slug'
     | '/service/$slug'
+    | '/_authenticated/admin/admin-applications'
     | '/_authenticated/admin/affiliate-links'
     | '/_authenticated/admin/analytics'
     | '/_authenticated/admin/categories'
@@ -407,6 +456,8 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/locations'
     | '/_authenticated/admin/media'
     | '/_authenticated/admin/newsletter'
+    | '/_authenticated/admin/partners'
+    | '/_authenticated/admin/password-resets'
     | '/_authenticated/admin/products'
     | '/_authenticated/admin/promotions'
     | '/_authenticated/admin/services'
@@ -425,6 +476,7 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   EditorialPolicyRoute: typeof EditorialPolicyRoute
   LocationsRoute: typeof LocationsRoute
+  OfflineRoute: typeof OfflineRoute
   PrivacyRoute: typeof PrivacyRoute
   ProductsRoute: typeof ProductsRoute
   SearchRoute: typeof SearchRoute
@@ -471,6 +523,13 @@ declare module '@tanstack/react-router' {
       path: '/privacy'
       fullPath: '/privacy'
       preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/offline': {
+      id: '/offline'
+      path: '/offline'
+      fullPath: '/offline'
+      preLoaderRoute: typeof OfflineRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/locations': {
@@ -599,6 +658,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminProductsRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
+    '/_authenticated/admin/password-resets': {
+      id: '/_authenticated/admin/password-resets'
+      path: '/password-resets'
+      fullPath: '/admin/password-resets'
+      preLoaderRoute: typeof AuthenticatedAdminPasswordResetsRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/partners': {
+      id: '/_authenticated/admin/partners'
+      path: '/partners'
+      fullPath: '/admin/partners'
+      preLoaderRoute: typeof AuthenticatedAdminPartnersRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
     '/_authenticated/admin/newsletter': {
       id: '/_authenticated/admin/newsletter'
       path: '/newsletter'
@@ -648,6 +721,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminAffiliateLinksRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
+    '/_authenticated/admin/admin-applications': {
+      id: '/_authenticated/admin/admin-applications'
+      path: '/admin-applications'
+      fullPath: '/admin/admin-applications'
+      preLoaderRoute: typeof AuthenticatedAdminAdminApplicationsRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
     '/_authenticated/admin/services/$id': {
       id: '/_authenticated/admin/services/$id'
       path: '/$id'
@@ -694,6 +774,7 @@ const AuthenticatedAdminServicesRouteWithChildren =
   )
 
 interface AuthenticatedAdminRouteChildren {
+  AuthenticatedAdminAdminApplicationsRoute: typeof AuthenticatedAdminAdminApplicationsRoute
   AuthenticatedAdminAffiliateLinksRoute: typeof AuthenticatedAdminAffiliateLinksRoute
   AuthenticatedAdminAnalyticsRoute: typeof AuthenticatedAdminAnalyticsRoute
   AuthenticatedAdminCategoriesRoute: typeof AuthenticatedAdminCategoriesRoute
@@ -701,6 +782,8 @@ interface AuthenticatedAdminRouteChildren {
   AuthenticatedAdminLocationsRoute: typeof AuthenticatedAdminLocationsRoute
   AuthenticatedAdminMediaRoute: typeof AuthenticatedAdminMediaRoute
   AuthenticatedAdminNewsletterRoute: typeof AuthenticatedAdminNewsletterRoute
+  AuthenticatedAdminPartnersRoute: typeof AuthenticatedAdminPartnersRoute
+  AuthenticatedAdminPasswordResetsRoute: typeof AuthenticatedAdminPasswordResetsRoute
   AuthenticatedAdminProductsRoute: typeof AuthenticatedAdminProductsRouteWithChildren
   AuthenticatedAdminPromotionsRoute: typeof AuthenticatedAdminPromotionsRoute
   AuthenticatedAdminServicesRoute: typeof AuthenticatedAdminServicesRouteWithChildren
@@ -708,6 +791,8 @@ interface AuthenticatedAdminRouteChildren {
 }
 
 const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
+  AuthenticatedAdminAdminApplicationsRoute:
+    AuthenticatedAdminAdminApplicationsRoute,
   AuthenticatedAdminAffiliateLinksRoute: AuthenticatedAdminAffiliateLinksRoute,
   AuthenticatedAdminAnalyticsRoute: AuthenticatedAdminAnalyticsRoute,
   AuthenticatedAdminCategoriesRoute: AuthenticatedAdminCategoriesRoute,
@@ -716,6 +801,8 @@ const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
   AuthenticatedAdminLocationsRoute: AuthenticatedAdminLocationsRoute,
   AuthenticatedAdminMediaRoute: AuthenticatedAdminMediaRoute,
   AuthenticatedAdminNewsletterRoute: AuthenticatedAdminNewsletterRoute,
+  AuthenticatedAdminPartnersRoute: AuthenticatedAdminPartnersRoute,
+  AuthenticatedAdminPasswordResetsRoute: AuthenticatedAdminPasswordResetsRoute,
   AuthenticatedAdminProductsRoute: AuthenticatedAdminProductsRouteWithChildren,
   AuthenticatedAdminPromotionsRoute: AuthenticatedAdminPromotionsRoute,
   AuthenticatedAdminServicesRoute: AuthenticatedAdminServicesRouteWithChildren,
@@ -746,6 +833,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   EditorialPolicyRoute: EditorialPolicyRoute,
   LocationsRoute: LocationsRoute,
+  OfflineRoute: OfflineRoute,
   PrivacyRoute: PrivacyRoute,
   ProductsRoute: ProductsRoute,
   SearchRoute: SearchRoute,
@@ -759,13 +847,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}

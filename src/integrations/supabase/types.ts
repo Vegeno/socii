@@ -14,6 +14,111 @@ export type Database = {
   }
   public: {
     Tables: {
+      admin_applications: {
+        Row: {
+          created_at: string
+          decided_at: string | null
+          decided_by: string | null
+          email: string
+          id: string
+          name: string
+          status: Database["public"]["Enums"]["admin_app_status"]
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          decided_at?: string | null
+          decided_by?: string | null
+          email: string
+          id?: string
+          name: string
+          status?: Database["public"]["Enums"]["admin_app_status"]
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          decided_at?: string | null
+          decided_by?: string | null
+          email?: string
+          id?: string
+          name?: string
+          status?: Database["public"]["Enums"]["admin_app_status"]
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      admin_invites: {
+        Row: {
+          accepted_at: string | null
+          created_at: string
+          email: string
+          expires_at: string
+          id: string
+          invited_by: string | null
+          token: string
+        }
+        Insert: {
+          accepted_at?: string | null
+          created_at?: string
+          email: string
+          expires_at?: string
+          id?: string
+          invited_by?: string | null
+          token: string
+        }
+        Update: {
+          accepted_at?: string | null
+          created_at?: string
+          email?: string
+          expires_at?: string
+          id?: string
+          invited_by?: string | null
+          token?: string
+        }
+        Relationships: []
+      }
+      admin_password_reset_requests: {
+        Row: {
+          approved_at: string | null
+          approved_by: string | null
+          completed_at: string | null
+          created_at: string
+          email: string
+          id: string
+          reason: string | null
+          status: Database["public"]["Enums"]["password_reset_status"]
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          approved_at?: string | null
+          approved_by?: string | null
+          completed_at?: string | null
+          created_at?: string
+          email: string
+          id?: string
+          reason?: string | null
+          status?: Database["public"]["Enums"]["password_reset_status"]
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          approved_at?: string | null
+          approved_by?: string | null
+          completed_at?: string | null
+          created_at?: string
+          email?: string
+          id?: string
+          reason?: string | null
+          status?: Database["public"]["Enums"]["password_reset_status"]
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       affiliate_links: {
         Row: {
           created_at: string
@@ -269,6 +374,39 @@ export type Database = {
           created_at?: string
           email?: string
           id?: string
+        }
+        Relationships: []
+      }
+      partners: {
+        Row: {
+          active: boolean
+          created_at: string
+          id: string
+          link_url: string | null
+          logo_url: string | null
+          name: string
+          sort_order: number
+          updated_at: string
+        }
+        Insert: {
+          active?: boolean
+          created_at?: string
+          id?: string
+          link_url?: string | null
+          logo_url?: string | null
+          name: string
+          sort_order?: number
+          updated_at?: string
+        }
+        Update: {
+          active?: boolean
+          created_at?: string
+          id?: string
+          link_url?: string | null
+          logo_url?: string | null
+          name?: string
+          sort_order?: number
+          updated_at?: string
         }
         Relationships: []
       }
@@ -678,10 +816,12 @@ export type Database = {
       }
     }
     Enums: {
+      admin_app_status: "pending" | "approved" | "rejected"
       affiliate_network: "amazon" | "jumia" | "konga" | "aliexpress" | "local"
       app_role: "admin" | "editor" | "user"
       category_type: "service" | "commodity" | "both"
       listing_type: "product" | "service"
+      password_reset_status: "pending" | "approved" | "rejected" | "completed"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -809,10 +949,12 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
+      admin_app_status: ["pending", "approved", "rejected"],
       affiliate_network: ["amazon", "jumia", "konga", "aliexpress", "local"],
       app_role: ["admin", "editor", "user"],
       category_type: ["service", "commodity", "both"],
       listing_type: ["product", "service"],
+      password_reset_status: ["pending", "approved", "rejected", "completed"],
     },
   },
 } as const

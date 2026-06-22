@@ -1,8 +1,9 @@
 import { Link } from "@tanstack/react-router";
-import { Instagram, Twitter, Facebook, Phone, MessageCircle, Mail } from "lucide-react";
+import { Instagram, Twitter, Facebook, Phone, MessageCircle, Mail, ShieldCheck } from "lucide-react";
 import { SOCII_PHONE, SOCII_EMAIL, whatsappLink } from "@/lib/format";
 import { NewsletterForm } from "./NewsletterForm";
 import { Logo } from "./Logo";
+import { InstallAppButton } from "./InstallAppButton";
 
 export function Footer() {
   return (
@@ -14,8 +15,11 @@ export function Footer() {
             <span className="font-display text-2xl font-semibold tracking-tight">Socii</span>
           </Link>
           <p className="mt-5 text-sm text-white/70 leading-relaxed max-w-xs">
-            A premium discovery platform for services and products. Built for Nigeria, designed for the world.
+            A premium discovery platform for services and products you can trust.
           </p>
+          <div className="mt-6">
+            <InstallAppButton />
+          </div>
           <div className="mt-6 flex gap-3 text-white/70">
             <a href="#" className="size-9 grid place-items-center rounded-full border border-white/15 hover:bg-white/10 transition"><Instagram className="size-4" /></a>
             <a href="#" className="size-9 grid place-items-center rounded-full border border-white/15 hover:bg-white/10 transition"><Twitter className="size-4" /></a>
@@ -43,6 +47,7 @@ export function Footer() {
             <li><Link to="/editorial-policy" className="hover:text-white">Editorial policy</Link></li>
             <li><Link to="/privacy" className="hover:text-white">Privacy</Link></li>
             <li><Link to="/terms" className="hover:text-white">Terms</Link></li>
+            <li><Link to="/admin" className="inline-flex items-center gap-1.5 hover:text-white"><ShieldCheck className="size-3.5" /> Admin</Link></li>
           </ul>
         </div>
 
@@ -63,7 +68,7 @@ export function Footer() {
       <div className="border-t border-white/10">
         <div className="container-socii py-6 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-white/55">
           <p>© {new Date().getFullYear()} Socii. All rights reserved.</p>
-          <p>Made with care in Nigeria.</p>
+          <p>Made with care.</p>
         </div>
       </div>
     </footer>
