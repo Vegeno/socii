@@ -1,11 +1,17 @@
 import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
 import { useState, useEffect } from "react";
+import { z } from "zod";
+import { zodValidator, fallback } from "@tanstack/zod-adapter";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable/index";
 import { SiteLayout } from "@/components/socii/SiteLayout";
 import { Logo } from "@/components/socii/Logo";
+import { submitAdminApplication } from "@/lib/admin-access.functions";
+
+const search = z.object({ invite: fallback(z.string().optional(), undefined).optional() });
 
 export const Route = createFileRoute("/auth")({
+  validateSearch: zodValidator(search),
   head: () => ({
     meta: [
       { title: "Sign in — Socii" },
@@ -18,20 +24,31 @@ export const Route = createFileRoute("/auth")({
 
 function AuthPage() {
   const nav = useNavigate();
-  const [mode, setMode] = useState<"signin" | "signup">("signin");
+  const { invite } = Route.useSearch();
+  const [mode, setMode] = useState<"signin" | "signup">(invite ? "signup" : "signin");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");
   const [error, setError] = useState<string | null>(null);
+  const [info, setInfo] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    supabase.auth.getUser().then(({ data }) => { if (data.user) nav({ to: "/admin" }); });
-  }, []);
+    supabase.auth.getUser().then(({ data }) => {
+      if (!data.user) return;
+      if (invite) {
+        submitAdminApplication({ data: { name: data.user.user_metadata?.full_name ?? data.user.email ?? "Applicant", token: invite } })
+          .then(() => nav({ to: "/admin" }))
+          .catch((e: any) => setError(e.message ?? "Could not submit application"));
+        return;
+      }
+      nav({ to: "/admin" });
+    });
+  }, [invite]);
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
-    setError(null); setLoading(true);
+    setError(null); setInfo(null); setLoading(true);
     try {
       if (mode === "signup") {
         const { error } = await supabase.auth.signUp({
@@ -39,11 +56,29 @@ function AuthPage() {
           options: { emailRedirectTo: window.location.origin, data: { full_name: name } },
         });
         if (error) throw error;
-        nav({ to: "/admin" });
+        if (invite) {
+          try {
+            await submitAdminApplication({ data: { name, token: invite } });
+            setInfo("Application submitted. An existing admin will review it shortly.");
+          } catch (e: any) {
+            setError(e.message ?? "Account created but invite could not be processed.");
+          }
+        } else {
+          nav({ to: "/admin" });
+        }
       } else {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
-        nav({ to: "/admin" });
+        if (invite) {
+          try {
+            await submitAdminApplication({ data: { name: name || email, token: invite } });
+            setInfo("Application submitted. An existing admin will review it shortly.");
+          } catch (e: any) {
+            setError(e.message ?? "Signed in but invite could not be processed.");
+          }
+        } else {
+          nav({ to: "/admin" });
+        }
       }
     } catch (e: any) {
       setError(e.message ?? "Authentication failed");
@@ -51,6 +86,7 @@ function AuthPage() {
       setLoading(false);
     }
   }
+
 
   async function onGoogle() {
     setError(null);
