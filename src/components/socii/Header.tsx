@@ -60,11 +60,18 @@ export function Header() {
         <div className="lg:hidden border-t border-border bg-background">
           <nav className="container-socii flex flex-col py-3">
             {navItems.map((i) => (
-              <Link key={i.to} to={i.to} onClick={() => setOpen(false)} className="py-3 text-sm text-foreground/90 border-b border-border/40 last:border-0">
+              <Link
+                key={i.to}
+                to={i.to}
+                activeOptions={i.exact ? { exact: true } : undefined}
+                onClick={() => setOpen(false)}
+                className="py-3 text-sm font-medium text-foreground/90 border-b border-border/40 last:border-0"
+                activeProps={{ className: "text-primary" }}
+              >
                 {i.label}
               </Link>
             ))}
-            <Link to="/contact" onClick={() => setOpen(false)} className="py-3 text-sm text-foreground/90">Contact</Link>
+
           </nav>
         </div>
       )}
