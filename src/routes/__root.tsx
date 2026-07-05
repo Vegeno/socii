@@ -109,9 +109,10 @@ function RootShell({ children }: { children: ReactNode }) {
         <HeadContent />
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{var t=localStorage.getItem('socii-theme');var p=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;if(t==='dark'||(!t&&p)){document.documentElement.classList.add('dark')}}catch(e){}`,
+            __html: `try{var ov=localStorage.getItem('socii-theme-override')==='1';var t=localStorage.getItem('socii-theme');var h=new Date().getHours();var sched=(h>=6&&h<18)?'light':'dark';var f=(ov&&(t==='dark'||t==='light'))?t:sched;if(f==='dark'){document.documentElement.classList.add('dark')}}catch(e){}`,
           }}
         />
+
       </head>
       <body>
         {children}
