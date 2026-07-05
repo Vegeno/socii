@@ -34,8 +34,11 @@ function Home() {
     <SiteLayout>
       <Hero />
       <PartnerMarquee />
+      <SectionDivider />
       <Pillars />
+      <SectionDivider />
       <CategoriesStrip categories={data.categories} />
+      <SectionDivider />
       <ListingSection title="Featured services" subtitle="Hand-picked stays, tables and salons" link={{ to: "/services", label: "All services" }}>
         <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
           {(data.featuredServices.length ? data.featuredServices : data.newServices).slice(0, 6).map((s: any, i: number) => (
@@ -43,6 +46,7 @@ function Home() {
           ))}
         </div>
       </ListingSection>
+      <SectionDivider />
       <ListingSection title="Featured products" subtitle="Editor-curated commodities worth buying" link={{ to: "/products", label: "All products" }}>
         <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
           {(data.featuredProducts.length ? data.featuredProducts : data.newProducts).slice(0, 6).map((p: any, i: number) => (
@@ -50,8 +54,10 @@ function Home() {
           ))}
         </div>
       </ListingSection>
+      <SectionDivider />
       <CitiesSection locations={data.locations} />
     </SiteLayout>
+
   );
 }
 
