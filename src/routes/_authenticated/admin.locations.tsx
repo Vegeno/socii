@@ -16,17 +16,22 @@ function Page() {
   const del = useServerFn(adminDeleteLocation);
   const [draft, setDraft] = useState<any>({ name: "", slug: "", region: "" });
 
+  function invalidatePublic() {
+    qc.invalidateQueries({ queryKey: ["admin-locations"] });
+    qc.invalidateQueries({ queryKey: ["homepage"] });
+  }
   async function onCreate(e: React.FormEvent) {
     e.preventDefault();
     await save({ data: { ...draft, sort_order: (data?.length ?? 0) } as any });
     setDraft({ name: "", slug: "", region: "" });
-    qc.invalidateQueries({ queryKey: ["admin-locations"] });
+    invalidatePublic();
   }
   async function onDelete(id: string) {
     if (!confirm("Delete this city?")) return;
     await del({ data: { id } });
-    qc.invalidateQueries({ queryKey: ["admin-locations"] });
+    invalidatePublic();
   }
+
   return (
     <div className="space-y-8 max-w-3xl">
       <h1 className="font-display text-3xl">Cities</h1>
