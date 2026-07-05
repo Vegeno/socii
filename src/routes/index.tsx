@@ -186,7 +186,7 @@ function SectionHeader({ title, subtitle, link }: { title: string; subtitle?: st
   return (
     <div className="flex flex-wrap items-end justify-between gap-4">
       <div>
-        <h2 className="font-display text-3xl md:text-4xl text-foreground">{title}</h2>
+        <h2 className="section-title text-3xl md:text-4xl text-foreground">{title}</h2>
         {subtitle && <p className="mt-2 text-muted-foreground">{subtitle}</p>}
       </div>
       {link && (
