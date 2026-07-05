@@ -100,9 +100,11 @@ function Page() {
       </div>
       {err && <p className="text-sm text-destructive">{err}</p>}
       <button disabled={busy} className="rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground disabled:opacity-50">{busy ? "Saving…" : "Save service"}</button>
+      {!isNew && <AffiliateLinksPanel listingType="service" listingId={id} />}
     </form>
   );
 }
+
 
 const inp = "w-full rounded-xl border border-input bg-background px-3.5 py-2.5 text-sm outline-none focus:border-primary/40";
 function F({ label, children }: any) { return <label className="block"><span className="block text-xs font-medium text-muted-foreground mb-1.5">{label}</span>{children}</label>; }
