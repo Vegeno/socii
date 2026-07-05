@@ -6,6 +6,8 @@ import { ProductCard, ServiceCard } from "@/components/socii/ListingCard";
 import { Reveal } from "@/components/socii/Reveal";
 import { HeroSearch } from "@/components/socii/HeroSearch";
 import { PartnerMarquee } from "@/components/socii/PartnerMarquee";
+import { SectionDivider } from "@/components/socii/SectionDivider";
+
 import { getHomepage } from "@/lib/listings.functions";
 import heroAsset from "@/assets/socii-hero.jpg.asset.json";
 
@@ -32,8 +34,11 @@ function Home() {
     <SiteLayout>
       <Hero />
       <PartnerMarquee />
+      <SectionDivider />
       <Pillars />
+      <SectionDivider />
       <CategoriesStrip categories={data.categories} />
+      <SectionDivider />
       <ListingSection title="Featured services" subtitle="Hand-picked stays, tables and salons" link={{ to: "/services", label: "All services" }}>
         <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
           {(data.featuredServices.length ? data.featuredServices : data.newServices).slice(0, 6).map((s: any, i: number) => (
@@ -41,6 +46,7 @@ function Home() {
           ))}
         </div>
       </ListingSection>
+      <SectionDivider />
       <ListingSection title="Featured products" subtitle="Editor-curated commodities worth buying" link={{ to: "/products", label: "All products" }}>
         <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
           {(data.featuredProducts.length ? data.featuredProducts : data.newProducts).slice(0, 6).map((p: any, i: number) => (
@@ -48,8 +54,10 @@ function Home() {
           ))}
         </div>
       </ListingSection>
+      <SectionDivider />
       <CitiesSection locations={data.locations} />
     </SiteLayout>
+
   );
 }
 
@@ -178,7 +186,7 @@ function SectionHeader({ title, subtitle, link }: { title: string; subtitle?: st
   return (
     <div className="flex flex-wrap items-end justify-between gap-4">
       <div>
-        <h2 className="font-display text-3xl md:text-4xl text-foreground">{title}</h2>
+        <h2 className="section-title text-3xl md:text-4xl text-foreground">{title}</h2>
         {subtitle && <p className="mt-2 text-muted-foreground">{subtitle}</p>}
       </div>
       {link && (

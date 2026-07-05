@@ -3,31 +3,36 @@ import { Logo } from "./Logo";
 
 const KEY = "socii-splash-shown";
 
+// Read sync so first paint is already the splash (no fade-in flicker).
+function initialPhase(): "show" | "hidden" {
+  if (typeof window === "undefined") return "show";
+  try { if (sessionStorage.getItem(KEY)) return "hidden"; } catch {}
+  return "show";
+}
+
 export function SplashScreen() {
-  const [phase, setPhase] = useState<"hidden" | "show" | "leaving">("hidden");
+  const [phase, setPhase] = useState<"show" | "leaving" | "hidden">(initialPhase);
 
   useEffect(() => {
-    if (typeof window === "undefined") return;
-    try { if (sessionStorage.getItem(KEY)) return; } catch { /* ignore */ }
+    if (phase !== "show") return;
+    try { sessionStorage.setItem(KEY, "1"); } catch {}
     const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-    setPhase("show");
-    try { sessionStorage.setItem(KEY, "1"); } catch { /* ignore */ }
-    const hold = reduced ? 600 : 3800;
+    const hold = reduced ? 600 : 4000;
     const t1 = setTimeout(() => setPhase("leaving"), hold);
     const t2 = setTimeout(() => setPhase("hidden"), hold + (reduced ? 200 : 900));
     return () => { clearTimeout(t1); clearTimeout(t2); };
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   if (phase === "hidden") return null;
 
-  // 30 floating "Socii" words at deterministic positions
-  const words = Array.from({ length: 30 }, (_, i) => {
-    const top = (i * 13 + 7) % 95;
-    const left = (i * 23 + 11) % 95;
-    const size = 14 + ((i * 7) % 24);
-    const delay = (i % 10) * 0.18;
-    return { top, left, size, delay, i };
-  });
+  const words = Array.from({ length: 30 }, (_, i) => ({
+    top: (i * 13 + 7) % 95,
+    left: (i * 23 + 11) % 95,
+    size: 14 + ((i * 7) % 24),
+    delay: (i % 10) * 0.18,
+    i,
+  }));
 
   return (
     <div
@@ -36,7 +41,7 @@ export function SplashScreen() {
         "fixed inset-0 z-[100] grid place-items-center bg-[oklch(0.22_0.08_305)] overflow-hidden " +
         (phase === "leaving"
           ? "animate-[socii-bounce-out_900ms_cubic-bezier(0.5,-0.2,0.4,1)_forwards]"
-          : "animate-[socii-splash-in_500ms_ease-out_both]")
+          : "")
       }
     >
       <div className="absolute inset-0 pointer-events-none">
@@ -49,7 +54,7 @@ export function SplashScreen() {
               fontSize: `${w.size}px`,
               animationDelay: `${w.delay}s`,
             }}
-            className="absolute -translate-x-1/2 -translate-y-1/2 font-display font-semibold text-[oklch(0.98_0.02_85)]/15 dark:text-white/15 tracking-tight select-none animate-[socii-float_5s_ease-in-out_infinite]"
+            className="absolute -translate-x-1/2 -translate-y-1/2 font-display font-semibold text-white/15 tracking-tight select-none animate-[socii-float_5s_ease-in-out_infinite]"
           >
             Socii
           </span>
@@ -61,10 +66,6 @@ export function SplashScreen() {
         <p className="mt-1 text-xs uppercase tracking-[0.32em] text-white/70">Discover the best</p>
       </div>
       <style>{`
-        @keyframes socii-splash-in {
-          from { opacity: 0; }
-          to { opacity: 1; }
-        }
         @keyframes socii-bounce-out {
           0% { transform: translateY(0); opacity: 1; }
           25% { transform: translateY(20px); }

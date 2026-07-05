@@ -6,12 +6,15 @@ import { SOCII_PHONE } from "@/lib/format";
 import { Logo } from "./Logo";
 
 const navItems = [
-  { to: "/services", label: "Services" },
+  { to: "/", label: "Home", exact: true },
   { to: "/products", label: "Products" },
+  { to: "/services", label: "Services" },
   { to: "/categories", label: "Categories" },
-  { to: "/locations", label: "Cities" },
+  { to: "/locations", label: "Locations" },
   { to: "/about", label: "About" },
+  { to: "/contact", label: "Contact" },
 ];
+
 
 export function Header() {
   const { theme, toggle } = useTheme();
@@ -23,13 +26,21 @@ export function Header() {
           <Logo className="h-9 w-9" />
           <span className="font-display text-xl font-semibold tracking-tight">Socii</span>
         </Link>
-        <nav className="hidden lg:flex items-center gap-7 text-sm">
+        <nav className="hidden lg:flex items-center gap-1 text-[13px] font-medium">
           {navItems.map((i) => (
-            <Link key={i.to} to={i.to} className="text-muted-foreground hover:text-foreground transition-colors" activeProps={{ className: "text-foreground" }}>
-              {i.label}
+            <Link
+              key={i.to}
+              to={i.to}
+              activeOptions={i.exact ? { exact: true } : undefined}
+              className="group relative rounded-full px-4 py-2 text-muted-foreground hover:text-foreground transition-colors"
+              activeProps={{ className: "text-primary bg-primary/10" }}
+            >
+              <span className="relative z-10">{i.label}</span>
+              <span className="pointer-events-none absolute inset-x-3 -bottom-0.5 h-px scale-x-0 origin-left rounded-full bg-primary transition-transform duration-300 group-hover:scale-x-100" />
             </Link>
           ))}
         </nav>
+
         <div className="flex items-center gap-2">
           <Link to="/search" aria-label="Search" className="grid size-9 place-items-center rounded-full border border-border text-muted-foreground hover:text-foreground hover:border-primary/40 transition">
             <Search className="size-4" />
@@ -49,11 +60,18 @@ export function Header() {
         <div className="lg:hidden border-t border-border bg-background">
           <nav className="container-socii flex flex-col py-3">
             {navItems.map((i) => (
-              <Link key={i.to} to={i.to} onClick={() => setOpen(false)} className="py-3 text-sm text-foreground/90 border-b border-border/40 last:border-0">
+              <Link
+                key={i.to}
+                to={i.to}
+                activeOptions={i.exact ? { exact: true } : undefined}
+                onClick={() => setOpen(false)}
+                className="py-3 text-sm font-medium text-foreground/90 border-b border-border/40 last:border-0"
+                activeProps={{ className: "text-primary" }}
+              >
                 {i.label}
               </Link>
             ))}
-            <Link to="/contact" onClick={() => setOpen(false)} className="py-3 text-sm text-foreground/90">Contact</Link>
+
           </nav>
         </div>
       )}

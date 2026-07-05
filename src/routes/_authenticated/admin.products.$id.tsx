@@ -3,6 +3,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { adminGetProduct, adminSaveProduct, adminListCategories } from "@/lib/admin.functions";
+import { AffiliateLinksPanel } from "@/components/socii/AffiliateLinksPanel";
 
 export const Route = createFileRoute("/_authenticated/admin/products/$id")({ component: Page });
 
@@ -53,8 +54,10 @@ function Page() {
       };
       const r = await save({ data: payload as any });
       qc.invalidateQueries({ queryKey: ["admin-products"] });
+      qc.invalidateQueries({ queryKey: ["homepage"] });
       if (isNew && r.id) nav({ to: "/admin/products/$id", params: { id: r.id } });
       else nav({ to: "/admin/products" });
+
     } catch (e: any) {
       setErr(e?.message ?? "Could not save");
     } finally { setBusy(false); }
@@ -89,9 +92,11 @@ function Page() {
       </div>
       {err && <p className="text-sm text-destructive">{err}</p>}
       <button disabled={busy} className="rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground disabled:opacity-50">{busy ? "Saving…" : "Save product"}</button>
+      {!isNew && <AffiliateLinksPanel listingType="product" listingId={id} />}
     </form>
   );
 }
+
 
 const inp = "w-full rounded-xl border border-input bg-background px-3.5 py-2.5 text-sm outline-none focus:border-primary/40";
 function F({ label, children }: any) { return <label className="block"><span className="block text-xs font-medium text-muted-foreground mb-1.5">{label}</span>{children}</label>; }
