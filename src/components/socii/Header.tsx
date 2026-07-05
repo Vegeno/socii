@@ -26,13 +26,21 @@ export function Header() {
           <Logo className="h-9 w-9" />
           <span className="font-display text-xl font-semibold tracking-tight">Socii</span>
         </Link>
-        <nav className="hidden lg:flex items-center gap-7 text-sm">
+        <nav className="hidden lg:flex items-center gap-1 text-[13px] font-medium">
           {navItems.map((i) => (
-            <Link key={i.to} to={i.to} className="text-muted-foreground hover:text-foreground transition-colors" activeProps={{ className: "text-foreground" }}>
-              {i.label}
+            <Link
+              key={i.to}
+              to={i.to}
+              activeOptions={i.exact ? { exact: true } : undefined}
+              className="group relative rounded-full px-4 py-2 text-muted-foreground hover:text-foreground transition-colors"
+              activeProps={{ className: "text-primary bg-primary/10" }}
+            >
+              <span className="relative z-10">{i.label}</span>
+              <span className="pointer-events-none absolute inset-x-3 -bottom-0.5 h-px scale-x-0 origin-left rounded-full bg-primary transition-transform duration-300 group-hover:scale-x-100" />
             </Link>
           ))}
         </nav>
+
         <div className="flex items-center gap-2">
           <Link to="/search" aria-label="Search" className="grid size-9 place-items-center rounded-full border border-border text-muted-foreground hover:text-foreground hover:border-primary/40 transition">
             <Search className="size-4" />
