@@ -195,9 +195,24 @@
   text-wrap: balance;
   color: var(--foreground);
   text-shadow:
-    0 0 22px color-mix(in oklab, white 40%, transparent),
-    0 0 44px color-mix(in oklab, white 18%, transparent);
+    0 0 22px color-mix(in oklab, var(--primary) 30%, transparent),
+    0 0 44px color-mix(in oklab, var(--primary) 16%, transparent);
 }
+
+@utility section-title {
+  font-family: var(--font-display);
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  text-shadow:
+    0 0 14px color-mix(in oklab, var(--primary) 22%, transparent),
+    0 0 32px color-mix(in oklab, var(--primary) 12%, transparent);
+}
+.dark .section-title {
+  text-shadow:
+    0 0 18px color-mix(in oklab, var(--primary) 40%, transparent),
+    0 0 40px color-mix(in oklab, var(--primary) 22%, transparent);
+}
+
 
 @keyframes socii-marquee {
   from { transform: translateX(0); }
