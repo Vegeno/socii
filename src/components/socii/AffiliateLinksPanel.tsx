@@ -16,10 +16,13 @@ export function AffiliateLinksPanel({ listingType, listingId }: Props) {
   const qc = useQueryClient();
   const isProduct = listingType === "product";
   const queryKey = isProduct ? ["admin-product", listingId] : ["admin-service", listingId];
-  const { data } = useQuery({
+  const { data } = useQuery<any>({
     queryKey,
-    queryFn: () => (isProduct ? adminGetProduct({ data: { id: listingId } }) : adminGetService({ data: { id: listingId } })),
+    queryFn: async () => (isProduct
+      ? await adminGetProduct({ data: { id: listingId } })
+      : await adminGetService({ data: { id: listingId } })),
   });
+
   const save = useServerFn(adminSaveLink);
   const del = useServerFn(adminDeleteLink);
 
