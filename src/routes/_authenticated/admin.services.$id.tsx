@@ -3,6 +3,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { adminGetService, adminSaveService, adminListCategories, adminListLocations } from "@/lib/admin.functions";
+import { AffiliateLinksPanel } from "@/components/socii/AffiliateLinksPanel";
 
 export const Route = createFileRoute("/_authenticated/admin/services/$id")({ component: Page });
 
