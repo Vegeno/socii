@@ -6,12 +6,15 @@ import { SOCII_PHONE } from "@/lib/format";
 import { Logo } from "./Logo";
 
 const navItems = [
-  { to: "/services", label: "Services" },
+  { to: "/", label: "Home", exact: true },
   { to: "/products", label: "Products" },
+  { to: "/services", label: "Services" },
   { to: "/categories", label: "Categories" },
-  { to: "/locations", label: "Cities" },
+  { to: "/locations", label: "Locations" },
   { to: "/about", label: "About" },
+  { to: "/contact", label: "Contact" },
 ];
+
 
 export function Header() {
   const { theme, toggle } = useTheme();
