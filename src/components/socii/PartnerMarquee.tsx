@@ -5,8 +5,10 @@ export function PartnerMarquee() {
   const { data } = useQuery({
     queryKey: ["partners-active"],
     queryFn: () => listActivePartners(),
-    staleTime: 60_000,
+    staleTime: 10_000,
+    refetchOnWindowFocus: true,
   });
+
   const partners = data ?? [];
   if (partners.length === 0) return null;
   const track = [...partners, ...partners];
