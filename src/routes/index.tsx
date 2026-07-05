@@ -6,6 +6,8 @@ import { ProductCard, ServiceCard } from "@/components/socii/ListingCard";
 import { Reveal } from "@/components/socii/Reveal";
 import { HeroSearch } from "@/components/socii/HeroSearch";
 import { PartnerMarquee } from "@/components/socii/PartnerMarquee";
+import { SectionDivider } from "@/components/socii/SectionDivider";
+
 import { getHomepage } from "@/lib/listings.functions";
 import heroAsset from "@/assets/socii-hero.jpg.asset.json";
 
