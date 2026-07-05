@@ -17,24 +17,29 @@ function Page() {
   const [draft, setDraft] = useState<any>({ name: "", slug: "", type: "both", parent_id: null, description: "" });
   const [editing, setEditing] = useState<any | null>(null);
 
+  function invalidatePublic() {
+    qc.invalidateQueries({ queryKey: ["admin-categories"] });
+    qc.invalidateQueries({ queryKey: ["homepage"] });
+  }
   async function onCreate(e: React.FormEvent) {
     e.preventDefault();
     await save({ data: { ...draft, sort_order: (data?.length ?? 0) } as any });
     setDraft({ name: "", slug: "", type: "both", parent_id: null, description: "" });
-    qc.invalidateQueries({ queryKey: ["admin-categories"] });
+    invalidatePublic();
   }
   async function onUpdate(e: React.FormEvent) {
     e.preventDefault();
     if (!editing) return;
     await save({ data: editing as any });
     setEditing(null);
-    qc.invalidateQueries({ queryKey: ["admin-categories"] });
+    invalidatePublic();
   }
   async function onDelete(id: string) {
     if (!confirm("Delete this category?")) return;
     await del({ data: { id } });
-    qc.invalidateQueries({ queryKey: ["admin-categories"] });
+    invalidatePublic();
   }
+
 
   return (
     <div className="space-y-8 max-w-3xl">
