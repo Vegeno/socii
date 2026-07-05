@@ -55,8 +55,10 @@ function Page() {
       };
       const r = await save({ data: payload as any });
       qc.invalidateQueries({ queryKey: ["admin-services"] });
+      qc.invalidateQueries({ queryKey: ["homepage"] });
       if (isNew && r.id) nav({ to: "/admin/services/$id", params: { id: r.id } });
       else nav({ to: "/admin/services" });
+
     } catch (e: any) { setErr(e?.message ?? "Could not save"); }
     finally { setBusy(false); }
   }
